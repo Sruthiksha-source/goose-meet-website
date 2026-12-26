@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.url == "/" %}{{ site.title }}, ENG1 Cohort 2 Team 3{% else %}{{ page.title }} | {{ site.title }}{% endif %}</title>
+<meta name="description" content="{{ page.intro | default: site.description }}">
+<link rel="icon" type="image/png" href="{{ '/assets/img/goose-canada-sit.png' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+</head>
+<body{% if page.hero %} class="home"{% endif %}>
+<a class="skip" href="#content">Skip to content</a>
+<header>
+  <nav aria-label="Main"><div class="wrap">
+    <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/assets/img/goose-canada-sit.png' | relative_url }}" alt="" width="32" height="32">{{ site.title }}</a>
+    <ul>{% for n in site.data.nav %}{% assign here = false %}{% if n.url == page.url or n.url contains page.url and page.url != "/" %}{% assign here = true %}{% endif %}
+      <li><a href="{{ n.url | relative_url }}"{% if here %} aria-current="page"{% endif %}>{{ n.name }}</a></li>{% endfor %}
+    </ul>
+  </div></nav>
+  <div class="campus" role="img" aria-label="The Goose Patrol map of Campus East, with a student being followed by geese">
+    <div class="chase" aria-hidden="true"><i class="goose white"></i><i class="goose"></i><i class="goose white"></i><i class="student"></i></div>
+  </div>
+  <div class="lake"><div class="wrap">
+    <h1>{{ page.title }}</h1>
+    {% if page.intro %}<p>{{ page.intro }}</p>{% endif %}
+    {% if page.hero %}<p class="actions">{% include jar.html %} <a class="button plain" href="{{ site.code_repo }}">Code repository</a></p>{% endif %}
+  </div></div>
+</header>
+<main id="content" class="wrap{% if page.toc %} with-toc{% endif %}">
+{% if page.toc %}<aside><nav class="toc" aria-label="On this page"></nav></aside>{% endif %}
+<div class="body">
+{{ content }}
+</div>
+</main>
+<footer>
+  <div class="bank" aria-hidden="true"><img src="{{ '/assets/img/goose-canada-sit.png' | relative_url }}" alt=""><img src="{{ '/assets/img/goose-white-sit.png' | relative_url }}" alt=""></div>
+  <div class="lake"><div class="wrap">
+    <p>Goose Patrol was created by Cohort 2 Group 6 and extended by Cohort 2 Team 3 for ENG1 at the University of York.</p>
+    <p><a href="{{ site.code_repo }}">Code repository</a> <a href="{{ site.original_repo }}">Group 6’s original code</a> <a href="{{ site.original_site }}">Group 6’s original website</a></p>
+  </div></div>
+</footer>
+{% if page.toc %}<script src="{{ '/assets/js/toc.js' | relative_url }}"></script>{% endif %}
+</body>
+</html>

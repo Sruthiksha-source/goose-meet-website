@@ -1,0 +1,14 @@
+---
+title: Continuous integration
+intro: The GitHub Actions pipelines that build and test the game.
+toc: true
+---
+<p>Continuous integration report: {% include doc.html file="/pdfs/a2/CI2.pdf" %}</p>
+
+<h2 id="pipelines">Pipelines</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Pipeline</th><th>Trigger</th><th>Inputs</th><th>Outputs</th><th>Workflow file</th></tr></thead><tbody>{% for p in site.data.pipelines %}
+<tr><th scope="row">{{ p.name }}</th><td data-l="Trigger">{{ p.trigger }}</td><td data-l="Inputs">{{ p.inputs }}</td><td data-l="Outputs">{{ p.outputs }}</td><td data-l="Workflow file"><a href="{{ site.code_repo }}/blob/main/{{ p.file }}">{{ p.file | split: "/" | last }}</a><br>{{ p.origin }}</td></tr>{% endfor %}
+</tbody></table></div>
+
+<h2 id="runs">Recent runs</h2>
+<p>Every run and its log is listed under <a href="{{ site.code_repo }}/actions">Actions in the code repository</a>.</p>

@@ -1,52 +1,50 @@
-# Goose Patrol
+# Goose Patrol website
 
-**ENG1 Assessment 2 – Cohort 2, Team 3**
+ENG1 Assessment 2, Cohort 2 Team 3. Live site: https://sruthiksha-source.github.io/goose-meet-website/
 
-This website is the central hub for Goose Patrol. Cohort 2 Group 6 developed the game for Assessment 1. Cohort 2 Team 3 took it over and extended it for Assessment 2. This site has all deliverables, supporting material, the game download and the code repository.
+GitHub Pages builds this site from `main`. **To publish a document, upload it with the exact name below.** The page finds the file and replaces "Not published yet" with a link. You don't edit any HTML. File names are case-sensitive.
 
-## Download and code
-
-| Item | Link |
+| What | Upload to |
 | --- | --- |
-| Game (executable JAR, Assessment 2) | [Latest release](https://github.com/Sruthiksha-source/goose-patrol/releases/latest) |
-| Code repository | [Sruthiksha-source/goose-patrol](https://github.com/Sruthiksha-source/goose-patrol) |
+| Change report | `pdfs/a2/Change2.pdf` |
+| Implementation | `pdfs/a2/Impl2.pdf` |
+| Software testing report | `pdfs/a2/Test2.pdf` |
+| User evaluation report | `pdfs/a2/Eval2.pdf` |
+| Continuous integration report | `pdfs/a2/CI2.pdf` |
+| Updated requirements | `pdfs/a2/Req2.pdf` |
+| Updated architecture | `pdfs/a2/Arch2.pdf` |
+| Updated planning | `pdfs/a2/Plan2.pdf` |
+| Updated risk assessment | `pdfs/a2/Risk2.pdf` |
+| Game | any `.jar` in `downloads/` (under 100 MB), or set `jar_url` in `_config.yml` |
+| Screenshots | any image in `media/screenshots/` (the file name becomes the caption) |
+| Gameplay video | `.mp4` or `.webm` in `media/video/` (under 100 MB) |
+| Assessment 2 UML diagrams | SVGs in `diagrams/v1.0/out/` |
+| Interactive Gantt chart | `gantt.html`, `plan-data/` and `Plan2-schedule.xlsx` in the root |
+| Weekly plan snapshots | PNGs in `plan-diagrams/a2/snapshot-YYYY-MM-DD/` |
+| JUnit results | contents of `core/build/reports/tests/test/` into `testing/results/` |
+| JaCoCo coverage | contents of `core/build/reports/jacoco/test/html/` into `testing/coverage/` |
+| Evaluation tasks | `pdfs/evaluation/Tasks.pdf` |
+| Information sheet | `pdfs/evaluation/Information-sheet.pdf` |
+| Blank consent form | `pdfs/evaluation/Consent-form.pdf` |
 
-## Assessment 2 deliverables
+Never upload completed consent forms or participant data.
 
-| Deliverable | PDF |
+## Text you edit in `_data/`
+
+| File | Holds |
 | --- | --- |
-| Change report | Coming soon (`pdfs/a2/Change2.pdf`) |
-| Implementation | Coming soon (`pdfs/a2/Impl2.pdf`) |
-| Software testing report | Coming soon (`pdfs/a2/Test2.pdf`) |
-| User evaluation report | Coming soon (`pdfs/a2/Eval2.pdf`) |
-| Continuous integration report | Coming soon (`pdfs/a2/CI2.pdf`) |
+| `manual_tests.yml` | Manual test cases |
+| `pipelines.yml` | CI pipelines |
+| `controls.yml` | Game controls |
+| `snapshot_notes.yml` | Optional note under a weekly snapshot |
+| `teams.yml`, `a2_reports.yml`, `a1_deliverables.yml`, `diagrams.yml` | Names, report list, diagram list |
 
-## Assessment 1 deliverables: original and updated versions
+## Before you submit
 
-Original versions are by Cohort 2 Group 6, unchanged. Updated versions are by Team 3 for Assessment 2. The [change report](#assessment-2-deliverables) explains every change.
+1. Set `show_slots: false` in `_config.yml`, so any empty slot hides its file path.
+2. Open every link in a private window. The code repository must be visible to the markers.
+3. Check that the website URLs inside the PDFs use `goose-meet-website`.
 
-| Deliverable | Original (Group 6) | Updated (Team 3) |
-| --- | --- | --- |
-| Requirements | [Req1.pdf](pdfs/a1-original/Req1.pdf) | Coming soon |
-| Architecture | [Arch1.pdf](pdfs/a1-original/Arch1.pdf) | Coming soon |
-| Method selection and planning | [Plan1.pdf](pdfs/a1-original/Plan1.pdf) | Coming soon |
-| Risk assessment and mitigation | [Risk1.pdf](pdfs/a1-original/Risk1.pdf) | Coming soon |
-| Implementation | [Impl1.pdf](pdfs/a1-original/Impl1.pdf) | Replaced by Impl2 |
+## Credits
 
-Group 6's original website: [goose-meat-eng1/eng1.github.io](https://github.com/goose-meat-eng1/eng1.github.io). Group 6's original code: [goose-meat-eng1/goose-patrol](https://github.com/goose-meat-eng1/goose-patrol).
-
-## Supporting material
-
-| Page | Contents |
-| --- | --- |
-| [Architecture](architecture.md) | UML diagrams for every version, and the initial CRC cards |
-| [Planning](planning.md) | Task decomposition, Gantt charts and weekly plan snapshots |
-| [Testing](testing.md) | Automated test results, coverage report and manual test cases |
-| [User evaluation](evaluation.md) | Evaluation tasks, information sheet and consent form |
-| [Continuous integration](ci.md) | CI pipelines and workflow files |
-
-## Team
-
-**Cohort 2 Team 3 (Assessment 2):** Sruthiksha Ananth, Louis Price, Sarah James, Ben Smejko, Henrik Bowden, Tim Giles, June Njiru
-
-**Cohort 2 Group 6 (Assessment 1, original developers):** Ender Ali, Vefa Ceylan, Noor Mohammed, Deneth Ramanayake, Neel Kara, Harry Trigg, William Martin
+The map and sprites come from Goose Patrol by Cohort 2 Group 6. Fonts: Jersey 15 and Atkinson Hyperlegible (licences in `assets/fonts/`).

@@ -1,0 +1,7 @@
+- { name: Home, url: / }
+- { name: Game, url: /game.html }
+- { name: Architecture, url: /architecture.html }
+- { name: Planning, url: /planning.html }
+- { name: Testing, url: /testing.html }
+- { name: User evaluation, url: /evaluation.html }
+- { name: CI, url: /ci.html }

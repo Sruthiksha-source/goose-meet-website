@@ -1,0 +1,24 @@
+---
+title: The game
+intro: Lead a student across Campus East, fill the geese up with bread, and beat the Goose Man before the five-minute timer runs out.
+toc: true
+---
+<h2 id="download">Download and run</h2>
+<p>The game is one executable JAR that includes everything it depends on. You need Java 17 or later.</p>
+<p>{% include jar.html %}</p>
+<p>Double-click the file, or run <code>java -jar</code> followed by the file name in a terminal.</p>
+<p>The source code is in the <a href="{{ site.code_repo }}">code repository</a>.</p>
+
+<h2 id="controls">Controls</h2>
+<div class="scroll"><table><thead><tr><th>Key</th><th>Action</th></tr></thead><tbody>{% for c in site.data.controls %}
+<tr><td>{% for k in c.keys %}<kbd>{{ k }}</kbd>{% endfor %}</td><td>{{ c.action }}</td></tr>{% endfor %}
+</tbody></table></div>
+
+<h2 id="screenshots">Screenshots</h2>
+{% include gallery.html dir="/media/screenshots/" empty="Screenshots will appear here." %}
+
+<h2 id="video">Video</h2>
+{% include gallery.html dir="/media/video/" empty="Gameplay video will appear here." %}
+
+<h2 id="licences">Libraries, assets and licences</h2>
+<p>The implementation report lists every third-party library and asset with its licence: {% include doc.html file="/pdfs/a2/Impl2.pdf" %}</p>

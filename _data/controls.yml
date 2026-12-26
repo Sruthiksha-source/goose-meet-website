@@ -1,0 +1,6 @@
+# From InputHandler.java in Group 6's Assessment 1 code. Update if Team 3 changes the keys.
+- { keys: [Space], action: Start the run }
+- { keys: [W, A, S, D], action: Move (the arrow keys also work) }
+- { keys: ["1"], action: Use coffee }
+- { keys: ["2"], action: Use bread }
+- { keys: [P], action: Pause and resume }

@@ -1,0 +1,4 @@
+{%- assign jar = site.jar_url -%}
+{%- for f in site.static_files -%}{%- if f.path contains "/downloads/" and f.extname == ".jar" -%}{%- assign jar = f.path | relative_url -%}{%- endif -%}{%- endfor -%}
+{%- if jar and jar != "" -%}<a class="button" href="{{ jar }}">Download the game (JAR)</a>
+{%- else -%}<span class="button off">Game download not published yet</span>{%- endif -%}

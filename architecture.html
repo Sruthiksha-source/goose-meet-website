@@ -1,0 +1,34 @@
+---
+title: Architecture
+intro: UML diagrams for each version of the design, with the CRC cards it started from.
+toc: true
+---
+<p>The diagrams are UML 2, drawn in PlantUML 1.2026.8. Their sources are in the game repository under <a href="{{ site.code_repo }}/tree/main/docs/architecture"><code>docs/architecture</code></a>. Class, operation and state names match the Java code, and requirement IDs match the requirements document.</p>
+<p>Select a diagram to open it full size.</p>
+
+<h2 id="assessment-2-diagrams-team-3">Assessment 2 diagrams (Team 3)</h2>
+<p>Updated architecture document: {% include doc.html file="/pdfs/a2/Arch2.pdf" %}</p>
+{% assign n = 0 %}{% for f in site.static_files %}{% if f.path contains "/diagrams/v1.0" and f.extname == ".svg" %}{% assign n = n | plus: 1 %}{% assign t = f.basename | replace: "-", " " | capitalize %}
+<h3 id="v1-{{ f.basename | slugify }}">{{ t }}</h3>
+{% include figure.html src=f.path alt=t %}{% endif %}{% endfor %}
+{% if n == 0 %}{% include slot.html text="Team 3’s diagrams will appear here." path="diagrams/v1.0/out/ (SVG files)" %}{% endif %}
+
+{% for v in site.data.diagrams %}
+<h2 id="{{ v.version | replace: '.', '' }}">Assessment 1, {{ v.version }} (Group 6)</h2>
+<p>{{ v.note }}.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Diagram</th><th>Report figure</th><th>Type</th></tr></thead><tbody>{% for d in v.items %}
+<tr><td data-l="Diagram"><a href="#{{ d.id }}">{{ d.name }}</a></td><td data-l="Report figure">{{ d.figure }}</td><td data-l="Type">{{ d.kind }}</td></tr>{% endfor %}
+</tbody></table></div>
+{% for d in v.items %}{% assign src = v.dir | append: d.file %}{% assign alt = d.name | append: ", " | append: v.version %}
+<h3 id="{{ d.id }}">{{ d.name }}</h3>
+{% include figure.html src=src alt=alt %}{% endfor %}
+{% endfor %}
+
+<h2 id="initial-crc-cards-13-october-2026">Initial CRC cards (Group 6)</h2>
+<p>13 October 2026.</p>
+<h3 id="crc-model-classes">Model classes</h3>
+{% include figure.html src="/initial-crc/modelclasses.jpg" alt="CRC cards for the model classes" %}
+<h3 id="crc-packages">Packages</h3>
+{% include figure.html src="/initial-crc/package.jpg" alt="CRC cards for the packages" %}
+<h3 id="crc-components">Components</h3>
+{% include figure.html src="/initial-crc/components.jpg" alt="CRC cards for the components" %}

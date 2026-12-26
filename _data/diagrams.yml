@@ -1,0 +1,19 @@
+- version: v0.4.0
+  note: Final Assessment 1 version, 13 November 2026
+  dir: /diagrams/v0.4.0/out/
+  items:
+    - { id: d1-component-overview, name: D1 component overview, figure: Figure 1, kind: Component diagram, file: d1-component-overview.svg }
+    - { id: d2-model-classes, name: D2 model classes, figure: Figure 2, kind: Class diagram, file: d2-model-classes.svg }
+    - { id: d3-run-states, name: D3 run states, figure: Figure 3, kind: State machine diagram, file: d3-run-states.svg }
+    - { id: d3-goose-and-goose-man-states, name: D3 goose and Goose Man states, figure: Figure 4, kind: State machine diagram, file: d3-goose-states.svg }
+    - { id: d4-one-frame-of-play, name: D4 one frame of play, figure: Figure 5, kind: Sequence diagram, file: d4-frame-sequence.svg }
+    - { id: d5-using-an-item, name: D5 using an item, figure: Figure 6 (website only), kind: Sequence diagram, file: d5-use-item-sequence.svg }
+- version: v0.2.0
+  note: 17 October 2026
+  dir: /diagrams/v0.2.0/out/
+  items:
+    - { id: v020-d1-package-overview, name: D1 package overview, figure: Figure 1, kind: Package diagram, file: d1-package-overview.svg }
+    - { id: v020-d2-model-classes, name: D2 model classes, figure: Figure 2, kind: Class diagram, file: d2-model-classes.svg }
+    - { id: v020-d3-run-states, name: D3 run states, figure: Figure 3, kind: State machine diagram, file: d3-run-states.svg }
+    - { id: v020-d4-one-frame-of-play, name: D4 one frame of play, figure: Figure 5, kind: Sequence diagram, file: d4-frame-sequence.svg }
+    - { id: v020-d5-using-an-item, name: D5 using an item, figure: Figure 6 (website only), kind: Sequence diagram, file: d5-use-item-sequence.svg }

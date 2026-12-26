@@ -1,0 +1,11 @@
+{%- assign n = 0 -%}
+<div class="gallery">
+{%- for f in site.static_files -%}{%- if f.path contains include.dir -%}
+{%- assign x = f.extname | downcase -%}{%- assign cap = f.basename | replace: "-", " " | replace: "_", " " | capitalize -%}
+{%- if x == ".png" or x == ".jpg" or x == ".jpeg" or x == ".gif" or x == ".webp" or x == ".svg" -%}{%- assign n = n | plus: 1 %}
+<figure><a href="{{ f.path | relative_url }}"><img src="{{ f.path | relative_url }}" alt="{{ cap }}" loading="lazy"></a><figcaption>{{ cap }}</figcaption></figure>
+{%- elsif x == ".mp4" or x == ".webm" -%}{%- assign n = n | plus: 1 %}
+<figure><video src="{{ f.path | relative_url }}" controls preload="metadata"></video><figcaption>{{ cap }}</figcaption></figure>
+{%- endif -%}{%- endif -%}{%- endfor -%}
+</div>
+{%- if n == 0 -%}{%- assign p = include.dir | remove_first: "/" -%}{%- include slot.html text=include.empty path=p -%}{%- endif -%}

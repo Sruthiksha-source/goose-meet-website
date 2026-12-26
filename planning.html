@@ -1,0 +1,26 @@
+---
+title: Planning
+intro: The Assessment 2 schedule and its weekly snapshots, followed by Group 6’s original plan.
+toc: true
+---
+<h2 id="assessment-2-plan-team-3">Assessment 2 plan (Team 3)</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Document</th><th>File</th></tr></thead><tbody>
+<tr><th scope="row">Method selection and planning</th><td data-l="File">{% include doc.html file="/pdfs/a2/Plan2.pdf" %}</td></tr>
+<tr><th scope="row">Interactive Gantt chart</th><td data-l="File">{% include doc.html file="/gantt.html" label="Open the Gantt chart" %}</td></tr>
+<tr><th scope="row">Full schedule</th><td data-l="File">{% include doc.html file="/Plan2-schedule.xlsx" %}</td></tr>
+</tbody></table></div>
+
+<h2 id="weekly-snapshots">Weekly snapshots</h2>
+{% assign last = "" %}{% assign n = 0 %}{% assign files = site.static_files | sort: "path" %}
+{% for f in files %}{% if f.path contains "/plan-diagrams/a2/snapshot-" and f.extname == ".png" %}{% assign n = n | plus: 1 %}{% assign date = f.path | split: "/snapshot-" | last | split: "/" | first %}{% if date != last %}{% unless last == "" %}</div>{% endunless %}
+<h3 id="snapshot-{{ date }}">{{ date | date: "%-d %B %Y" }}</h3>
+{% if site.data.snapshot_notes[date] %}<p>{{ site.data.snapshot_notes[date] }}</p>{% endif %}
+<div class="gallery">{% assign last = date %}{% endif %}{% assign cap = f.basename | replace: "-", " " | capitalize %}
+<figure><a href="{{ f.path | relative_url }}"><img src="{{ f.path | relative_url }}" alt="{{ cap }}, {{ date }}" loading="lazy"></a><figcaption>{{ cap }}</figcaption></figure>{% endif %}{% endfor %}{% if n > 0 %}</div>{% else %}
+{% include slot.html text="Weekly snapshots will appear here." path="plan-diagrams/a2/snapshot-YYYY-MM-DD/" %}{% endif %}
+
+<h2 id="assessment-1-plan-cohort-2-group-6">Assessment 1 plan (Group 6)</h2>
+<h3 id="task-decomposition">Task decomposition</h3>
+{% include figure.html src="/plan-diagrams/task-decomposition.png" alt="Group 6’s task decomposition" %}
+<h3 id="gantt-chart">Gantt chart</h3>
+{% include figure.html src="/plan-diagrams/gantt-chart.png" alt="Group 6’s Gantt chart" %}

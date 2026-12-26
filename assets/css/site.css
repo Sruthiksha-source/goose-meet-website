@@ -1,0 +1,148 @@
+/* Goose Patrol site styles. Colours are sampled from the game's own map and sprites. */
+@font-face{font-family:"Jersey 15";font-weight:400;font-display:swap;src:url(../fonts/jersey-15-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:400;font-display:swap;src:url(../fonts/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:700;font-display:swap;src:url(../fonts/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2")}
+:root{
+  --lake:#3b50ce; --lake-deep:#2a3aa3; --mist:#eef1fd; --line:#cfd6f3;
+  --ink:#1e1e33; --soft:#565a75; --beak:#e0701f; --slot:#8a8590; --slot-edge:#5c5650;
+  --display:"Jersey 15",ui-rounded,system-ui,sans-serif;
+  --text:"Atkinson Hyperlegible",system-ui,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{color-scheme:light;scroll-padding-top:72px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 var(--text)}
+.wrap{max-width:1160px;margin-inline:auto;padding-inline:24px}
+img{max-width:100%}
+a{color:var(--lake-deep);text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--beak);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(3.2rem,8vw,5rem);margin:0}
+h2{font-size:2.6rem;margin:72px 0 12px}
+h3{font-size:1.8rem;margin:44px 0 10px}
+p{max-width:68ch;margin:0 0 16px}
+.body>:first-child{margin-top:0}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:16px;top:16px;z-index:9;background:#fff;padding:8px 12px}
+
+/* Navigation */
+header>nav{position:sticky;top:0;background:#fff;z-index:5}
+header{display:contents}
+header>nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:0 28px;min-height:60px}
+.brand{display:flex;align-items:center;gap:8px;font:400 1.8rem/1 var(--display);color:var(--ink);text-decoration:none}
+.brand img{image-rendering:pixelated}
+header ul{display:flex;gap:0 22px;list-style:none;margin:0 0 0 auto;padding:0;overflow-x:auto}
+header li a{display:block;padding:16px 0 12px;border-bottom:4px solid transparent;color:var(--ink);text-decoration:none;white-space:nowrap}
+header li a:hover{border-color:var(--line)}
+header li a[aria-current]{border-color:var(--beak);font-weight:700}
+
+/* Campus map running into the lake */
+.campus{position:relative;height:148px;background:#2baf2b url(../img/campus.png) 50% 100% no-repeat;image-rendering:pixelated;overflow:hidden}
+.home .campus{height:clamp(230px,42vh,440px)}
+.lake{background:var(--lake) url(../img/water.png) 50% 0;color:#fff}
+header>.lake{padding-block:12px 40px}
+.home header>.lake{padding-block:20px 52px}
+.lake h1+p{font-size:1.2rem;line-height:1.5;margin:12px 0 0}
+.chase{display:none}
+.home .chase{position:absolute;left:0;bottom:104px;display:flex;align-items:flex-end;gap:22px;animation:cross 46s linear infinite}
+.chase i{display:block;width:64px;height:64px;image-rendering:pixelated;background:url(../img/goose-canada-run.png) 0 0/320px 64px;animation:goose .6s steps(5) infinite}
+.chase .white{background-image:url(../img/goose-white-run.png)}
+.chase .student{height:128px;margin-left:36px;background:url(../img/student-run.png) 0 0/256px 128px;animation:student .7s steps(4) infinite}
+@keyframes goose{to{background-position-x:-320px}}
+@keyframes student{to{background-position-x:-256px}}
+@keyframes cross{from{transform:translateX(-380px)}to{transform:translateX(100vw)}}
+@media (prefers-reduced-motion:reduce){.home .chase{left:8%}.chase,.chase i,.chase .student{animation:none!important}}
+
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 0}
+.button{display:inline-block;padding:11px 20px;background:#fff;color:var(--ink);font-weight:700;text-decoration:none;border:3px solid #fff}
+.button:hover{background:var(--mist)}
+.button.plain{background:var(--lake-deep);color:#fff;border-color:#fff}
+.button.plain:hover{background:var(--ink)}
+.button.off{background:var(--lake-deep);border:3px dashed #b9c4f7;color:#fff;font-weight:400}
+main .button{background:var(--lake-deep);border-color:var(--lake-deep);color:#fff}
+main .button.off{background:#fff;color:var(--soft);border-color:var(--line)}
+
+/* Page body */
+main{padding-block:56px 88px}
+.with-toc{display:grid;grid-template-columns:210px minmax(0,1fr);gap:56px}
+.toc{position:sticky;top:88px;max-height:calc(100vh - 110px);overflow:auto;font-size:.95rem;line-height:1.35}
+.toc p{font-weight:700;margin:0 0 8px}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc a{display:block;padding:5px 0;text-decoration:none}
+.toc a:hover{text-decoration:underline}
+.toc .h3 a{padding-left:14px;color:var(--soft)}
+
+/* Reports, drawn as the game's five-slot inventory */
+.inventory{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.inventory .cell{position:relative;display:grid;place-items:center;height:132px;background:var(--slot);border:5px solid var(--slot-edge);margin-right:-5px}
+.inventory li:last-child .cell{margin-right:0}
+.inventory .cell::before,.inventory .cell::after{content:"";position:absolute;top:-5px;bottom:-5px;width:5px;background:linear-gradient(#e9a55b 5px,transparent 5px calc(100% - 5px),#e9a55b calc(100% - 5px))}
+.inventory .cell::before{left:-5px}.inventory .cell::after{right:-5px}
+.inventory .cell img{width:96px;height:96px;image-rendering:pixelated}
+.inventory .none img{width:64px;height:64px;filter:brightness(0);opacity:.16}
+.inventory h3{font:700 1.08rem/1.3 var(--text);margin:14px 14px 4px 0}
+.inventory p{font-size:.95rem;line-height:1.45;margin:0 14px 8px 0}
+
+/* Tables */
+.scroll{overflow-x:auto;margin:20px 0 28px}
+table{width:100%;border-collapse:collapse;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:13px 20px 13px 0;border-bottom:1px solid var(--line)}
+thead th{border-bottom:3px solid var(--ink)}
+tbody th{font-weight:700}
+.doc{font-weight:700}
+.pending{color:var(--soft)}
+code{font-size:.86em;background:var(--mist);padding:2px 6px;overflow-wrap:anywhere}
+.pending code{display:table;margin-top:4px}
+.slot{max-width:none;margin:16px 0 28px;padding:22px 24px;border:3px dashed var(--line);color:var(--soft)}
+.slot code{margin-left:10px}
+kbd{display:inline-block;min-width:2em;text-align:center;padding:2px 8px;margin-right:4px;border:2px solid var(--ink);border-bottom-width:4px;font:700 .9rem var(--text)}
+
+/* Media */
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:24px;margin:20px 0 28px}
+.gallery:empty{display:none}
+figure{margin:0}
+.gallery img,.gallery video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:var(--mist)}
+figcaption{font-size:.95rem;margin-top:8px;color:var(--soft)}
+.diagram{margin:14px 0 40px;padding:20px;border:1px solid var(--line);background:#fff}
+.diagram img{display:block;margin:auto;max-height:80vh}
+.diagram a{cursor:zoom-in}
+
+/* Home */
+.pages{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 48px}
+.pages li{padding:16px 0;border-top:1px solid var(--line)}
+.pages a{font:400 1.7rem/1.2 var(--display)}
+.pages span{display:block;color:var(--soft)}
+.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 48px}
+.teams h3{margin:20px 0 2px}
+.teams ul{margin:10px 0 0;padding:0;list-style:none}
+
+/* Footer: the grass bank, then the lake again */
+.bank{height:64px;padding-inline:max(24px,calc((100vw - 1112px)/2));display:flex;gap:18px;background:url(../img/grass.png);image-rendering:pixelated}
+.bank img{width:64px;height:64px;image-rendering:pixelated}
+footer .lake{padding-block:32px 40px}
+footer .lake p{margin:0 0 10px}
+footer .lake a{color:#fff;margin-right:22px;display:inline-block}
+
+@media (max-width:900px){
+  header>nav{position:static}
+  header>nav .wrap{padding-top:8px}
+  header ul{margin:0;width:100%;flex-wrap:wrap}
+  header li a{padding:8px 0 5px;border-bottom-width:3px}
+  .with-toc{grid-template-columns:minmax(0,1fr);gap:32px}
+  .toc{position:static;max-height:none;padding-bottom:20px;border-bottom:1px solid var(--line)}
+  .toc .h3{display:none}
+}
+@media (max-width:760px){
+  h2{margin-top:56px}
+  .inventory{grid-template-columns:minmax(0,1fr);gap:14px}
+  .inventory li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:0 18px}
+  .inventory .cell{height:92px;margin:0;grid-row:1/span 3}
+  .inventory .cell img{width:64px;height:64px}
+  .inventory .none img{width:48px;height:48px}
+  .inventory h3{margin-top:0}
+  .stack thead{display:none}
+  .stack tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
+  .stack th,.stack td{display:block;border:0;padding:3px 0}
+  .stack td::before{content:attr(data-l) ": ";color:var(--soft)}
+}
+@media print{header>nav,.campus,.bank,.toc{display:none}.lake{background:none;color:#000}}

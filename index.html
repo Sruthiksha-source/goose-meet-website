@@ -1,0 +1,39 @@
+---
+title: Goose Patrol
+hero: true
+intro: Feed the geese and survive Campus East. A game for ENG1, started by Cohort 2 Group 6 and extended by Cohort 2 Team 3 for Assessment 2.
+---
+<h2 id="assessment-2-deliverables">Assessment 2 reports</h2>
+<p>A golden egg marks each report that is ready to read.</p>
+<ul class="inventory">
+{% for r in site.data.a2_reports %}{% assign f = site.static_files | where: "path", r.file | first %}
+<li>
+  <div class="cell{% unless f %} none{% endunless %}"><img src="{% if f %}{{ '/assets/img/egg-gold.png' | relative_url }}{% else %}{{ '/assets/img/egg-white.png' | relative_url }}{% endif %}" alt=""></div>
+  <h3>{{ r.name }}</h3>
+  <p>{{ r.about }}</p>
+  <p>{% include doc.html file=r.file %}</p>
+</li>{% endfor %}
+</ul>
+
+<h2 id="assessment-1-deliverables-original-and-updated-versions">Assessment 1 deliverables, original and updated</h2>
+<p>The originals are Group 6’s documents, unchanged. The updated versions are Team 3’s, and the change report explains every change.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Deliverable</th><th>Original (Group 6)</th><th>Updated (Team 3)</th></tr></thead>
+<tbody>{% for d in site.data.a1_deliverables %}
+<tr><th scope="row">{{ d.name }}</th><td data-l="Original">{% include doc.html file=d.original %}</td><td data-l="Updated">{% include doc.html file=d.updated %}</td></tr>{% endfor %}
+</tbody></table></div>
+
+<h2 id="supporting-material">Supporting material</h2>
+<ul class="pages">
+<li><a href="{{ '/game.html' | relative_url }}">Game</a><span>Download, controls, screenshots and video</span></li>
+<li><a href="{{ '/architecture.html' | relative_url }}">Architecture</a><span>UML diagrams for every version, and the first CRC cards</span></li>
+<li><a href="{{ '/planning.html' | relative_url }}">Planning</a><span>Gantt charts, weekly plan snapshots and task decomposition</span></li>
+<li><a href="{{ '/testing.html' | relative_url }}">Testing</a><span>Test results, coverage report and manual test cases</span></li>
+<li><a href="{{ '/evaluation.html' | relative_url }}">User evaluation</a><span>Tasks, information sheet and consent form</span></li>
+<li><a href="{{ '/ci.html' | relative_url }}">Continuous integration</a><span>Pipelines and their workflow files</span></li>
+</ul>
+
+<h2 id="team">Teams</h2>
+<div class="teams">{% for t in site.data.teams %}
+<div><h3>{{ t.name }}</h3>{{ t.role }}<ul>{% for m in t.members %}<li>{{ m }}</li>{% endfor %}</ul></div>{% endfor %}
+</div>

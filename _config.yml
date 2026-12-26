@@ -1,2 +1,21 @@
 title: Goose Patrol
 description: "ENG1 Assessment 2 – Cohort 2 Team 3 (extending Goose Patrol by Cohort 2 Group 6)"
+
+# Links used across the site. Change them here only.
+code_repo: https://github.com/Sruthiksha-source/goose-meet
+original_repo: https://github.com/goose-meat-eng1/goose-patrol
+original_site: https://github.com/goose-meat-eng1/eng1.github.io
+
+# Direct link to the game JAR, for example a GitHub Releases asset.
+# Leave empty if you put the JAR in downloads/ instead: the site finds it there.
+jar_url: ""
+
+# true: empty slots show the file name they are waiting for.
+# false: empty slots only say "Not published yet". Use false when you submit.
+show_slots: true
+
+defaults:
+  - scope: { path: "" }
+    values: { layout: default }
+
+exclude: [tools, vendor, Gemfile, Gemfile.lock]

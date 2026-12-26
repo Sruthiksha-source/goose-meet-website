@@ -1,0 +1,16 @@
+# Upload each PDF to the path given here. The home page picks it up by itself.
+- name: Change report
+  file: /pdfs/a2/Change2.pdf
+  about: How the inherited deliverables changed, and why
+- name: Implementation
+  file: /pdfs/a2/Impl2.pdf
+  about: Licences, and any features not implemented
+- name: Software testing
+  file: /pdfs/a2/Test2.pdf
+  about: Testing methods, results and evidence
+- name: User evaluation
+  file: /pdfs/a2/Eval2.pdf
+  about: Method, usability problems and severity
+- name: Continuous integration
+  file: /pdfs/a2/CI2.pdf
+  about: CI approach and the pipelines in use

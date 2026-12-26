@@ -1,0 +1,6 @@
+# One entry per manual test case. Copy this block, remove the # signs and fill it in.
+# - id: MT-01
+#   requirements: FR_AUDIO
+#   steps: What the tester does
+#   expected: What should happen
+#   result: Pass

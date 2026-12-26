@@ -1,0 +1,7 @@
+# One entry per CI pipeline. Copy the block below for each new workflow.
+- name: Build
+  origin: Group 6, Assessment 1
+  trigger: Every pull request, and every push to main
+  inputs: Source code, on Ubuntu with Java 17
+  outputs: Compiled game and automated test result (pass or fail)
+  file: .github/workflows/build.yml

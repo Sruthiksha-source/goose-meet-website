@@ -1,0 +1,5 @@
+- { name: Requirements, original: /pdfs/a1-original/Req1.pdf, updated: /pdfs/a2/Req2.pdf }
+- { name: Architecture, original: /pdfs/a1-original/Arch1.pdf, updated: /pdfs/a2/Arch2.pdf }
+- { name: Method selection and planning, original: /pdfs/a1-original/Plan1.pdf, updated: /pdfs/a2/Plan2.pdf }
+- { name: Risk assessment and mitigation, original: /pdfs/a1-original/Risk1.pdf, updated: /pdfs/a2/Risk2.pdf }
+- { name: Implementation, original: /pdfs/a1-original/Impl1.pdf, updated: /pdfs/a2/Impl2.pdf }

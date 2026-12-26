@@ -1,0 +1,4 @@
+{%- assign f = site.static_files | where: "path", include.file | first -%}
+{%- if f -%}<a class="doc" href="{{ include.file | relative_url }}">{{ include.label | default: f.name }}</a>
+{%- else -%}<span class="pending">Not published yet{% if site.show_slots %}<code>{{ include.file | remove_first: "/" }}</code>{% endif %}</span>
+{%- endif -%}

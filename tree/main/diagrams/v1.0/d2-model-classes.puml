@@ -1,0 +1,94 @@
+@startuml d2-model-classes
+
+!include style.iuml
+title Goose Patrol: D2 model classes
+caption v1.0, 22 Dec 2026 (Assessment 2). Names and key operations only. <<A2>> = added by Team 3.
+hide circle
+hide empty members
+
+class GameSetup
+class GameSession {
+  state: RunState
+  endCondition: EndCondition
+  score: int
+  start()
+  restart()
+  togglePause()
+  update(delta)
+  setMoveInput(x, y)
+  useItem(slot: int)
+  addScore(points)
+}
+class GameClock
+class Player
+class CampusMap
+class Inventory <<A2>> {
+  items: Item[5]
+  addItem(item): Boolean
+  useItem(slot): Boolean
+  activateItem(slot)
+}
+abstract class Item <<A2>> {
+  getName()
+  getDescription()
+  getIcon()
+  {abstract} use(session)
+}
+class CoffeeItem <<A2>>
+class BreadItem <<A2>>
+class TimedEffect <<A2>> {
+  update(delta, state)
+  isOver(): Boolean
+}
+class HiddenEvent
+class ZoneTrigger
+class GooseSpawner
+class BreadDispenser
+class Goose
+class GooseMan
+class Bread
+class Egg
+interface Feedable <<interface>> {
+  canEat(): Boolean
+  feed(): Boolean
+}
+class MovingBox
+enum EndCondition {
+  VICTORY
+  TIMER
+  STAMINA
+}
+
+GameSetup ..> GameSession : <<create>>
+
+GameSession -->  GameClock
+GameSession -->  Player
+GameSession -->  CampusMap
+GameSession -->  Inventory
+GameSession -->  EndCondition
+GameSession --->  GooseSpawner
+GameSession --->  BreadDispenser
+GameSession ---> "0..*" HiddenEvent
+GameSession ---->  Goose
+GameSession ---->  GooseMan
+GameSession ---->  Bread
+GameSession ---->  Egg
+
+Inventory o-- "0..5" Item
+Item <|-- CoffeeItem
+Item <|-- BreadItem
+Item --> "0..1" TimedEffect
+HiddenEvent --> ZoneTrigger
+HiddenEvent --> Item : reward
+
+GooseSpawner ..> Goose : <<create>>
+GooseSpawner ..> GooseMan : <<create>>
+BreadDispenser ..> Bread : <<create>>
+Bread -->  Feedable : target
+Goose ..|> Feedable
+GooseMan ..|> Feedable
+Player --> MovingBox
+Goose --> MovingBox
+GooseMan --> MovingBox
+
+@enduml

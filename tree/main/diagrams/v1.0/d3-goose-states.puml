@@ -1,0 +1,23 @@
+@startuml d3-goose-states
+
+!include style.iuml
+title Goose Patrol: D3 goose and Goose Man states
+caption v1.0, 22 Dec 2026 (Assessment 2): COOLDOWN added; Goose Man after 30 geese
+
+state "Goose.State" as G {
+  [*] --> CHASING
+  CHASING : do / chase the student,\nturning along walls
+  CHASING --> COOLDOWN : touches the student\n/ stamina - 1
+  COOLDOWN --> CHASING : after 1.5 s
+  CHASING --> FLYING_AWAY : feed() fills it\n/ lay an egg
+  CHASING --> FLYING_AWAY : feedMax(), when the\nGoose Man is defeated
+  FLYING_AWAY --> GONE : after 2 s
+  GONE --> [*]
+}
+
+state "GooseMan.State" as M {
+  [*] --> RUNNING : 30 geese fed
+  RUNNING : do / walk to\nrandom points
+  RUNNING --> DEFEATED : feed() fills him
+}
+@enduml

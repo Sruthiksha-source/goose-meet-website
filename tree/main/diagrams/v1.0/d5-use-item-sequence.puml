@@ -1,0 +1,31 @@
+@startuml d5-use-item-sequence
+
+!include style.iuml
+title Goose Patrol: D5 using an item
+caption v1.0, 22 Dec 2026 (Assessment 2). Keys 1 to 5 select a slot.\nEach item applies its own effect; the HUD shows a message for 5 s.
+hide footbox
+
+participant "InputHandler" as input
+participant "GameSession" as session
+participant "Inventory" as inventory
+participant "Item" as item
+participant "TimedEffect" as effect
+
+[-> input : keyDown(key)
+opt state = PLAYING
+  input -> session : useItem(slot)
+  session -> inventory : useItem(slot)
+  inventory --> session : slot holds an item
+  opt slot holds an item
+    session -> item : use(session)
+    note right of item : CoffeeItem: player.boostSpeed\nBreadItem: dispenser.dispenseBoost
+    session -> inventory : activateItem(slot)
+    inventory -> item : decrementAmount(), setTime(duration)
+    item -> effect ** : new TimedEffect(duration)
+    opt another item is already active
+      session -> session : setHudMessage(warning)
+    end
+    session -> session : itemsUsed + 1,\naddScore(SCORE_ITEM_USED)
+  end
+end
+@enduml

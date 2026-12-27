@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goose Patrol – Assessment 2 plan (Gantt chart)</title>
+<style>
+.viz-root {
+  color-scheme: light;
+  --surface-1: #ffffff; --surface-2: #f6f6f6; --surface-3: #ececec;
+  --text-primary: #191919; --text-secondary: #666666; --line: #dcdcdc; --grid: #ececec;
+  --series-1: #257de0; --series-2: #f47230; --series-3: #00b894; --series-4: #f2a600;
+  --today: #191919; --submit: #ec4647; --weekend: #f8f8f8; --accent: #257de0;
+}
+@media (prefers-color-scheme: dark) {
+  .viz-root {
+    color-scheme: dark;
+    --surface-1: #191919; --surface-2: #222222; --surface-3: #2e2e2e;
+    --text-primary: #efefef; --text-secondary: #9c9c9c; --line: #3a3a3a; --grid: #2a2a2a;
+    --series-1: #338ced; --series-2: #e76624; --series-3: #00a888; --series-4: #d28e05;
+    --today: #efefef; --submit: #eb6263; --weekend: #1e1e1e; --accent: #338ced;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.viz-root { background: var(--surface-1); color: var(--text-primary); min-height: 100vh;
+  font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 24px 20px 48px; }
+a { color: var(--accent); }
+h1 { font-size: 24px; margin: 8px 0 4px; }
+.sub { color: var(--text-secondary); margin: 0 0 20px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 20px; }
+.tile { background: var(--surface-2); border-radius: 8px; padding: 12px 14px; }
+.tile .n { font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tile .l { color: var(--text-secondary); font-size: 12px; }
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 14px; flex-wrap: wrap; }
+.tabs button { background: none; border: 0; border-bottom: 2px solid transparent; color: var(--text-secondary);
+  padding: 8px 12px; font: inherit; cursor: pointer; }
+.tabs button[aria-selected="true"] { color: var(--text-primary); border-bottom-color: var(--accent); font-weight: 600; }
+.filters { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+.filters label { font-size: 12px; color: var(--text-secondary); display: flex; gap: 6px; align-items: center; }
+select { font: inherit; font-size: 13px; padding: 4px 6px; border-radius: 6px; border: 1px solid var(--line);
+  background: var(--surface-1); color: var(--text-primary); }
+.legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12px; color: var(--text-secondary); margin: 8px 0 12px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 14px; height: 10px; border-radius: 3px; display: inline-block; }
+.ln { width: 14px; height: 0; border-top: 2px solid; display: inline-block; }
+.chart { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-1); }
+svg text { fill: var(--text-primary); }
+.tick { fill: var(--text-secondary); font-size: 11px; }
+.rowlab { font-size: 12px; }
+.meta { fill: var(--text-secondary); font-size: 11px; }
+.mshead { font-size: 12px; font-weight: 600; }
+.bar { transition: opacity .12s; }
+.dim .bar:not(.hot), .dim .meta:not(.hot), .dim .rowlab:not(.hot) { opacity: .2; }
+.hit { fill: transparent; cursor: pointer; }
+.hot.bar { stroke: var(--text-primary); stroke-width: 1.5; }
+.dep { fill: none; stroke: var(--text-primary); stroke-width: 1.2; opacity: .7; }
+#tip { position: fixed; pointer-events: none; background: var(--surface-1); color: var(--text-primary);
+  border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.15);
+  max-width: 300px; display: none; z-index: 10; }
+#tip b { font-size: 13px; }
+#tip .k { color: var(--text-secondary); }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { cursor: pointer; user-select: none; color: var(--text-secondary); font-weight: 600; white-space: nowrap; }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.why { margin-top: 16px; }
+.why div { margin-bottom: 10px; }
+.note { color: var(--text-secondary); font-size: 12px; margin-top: 14px; }
+.late { font-weight: 600; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="viz-root">
+<div class="wrap">
+  <a href="planning.html">← Back to Planning</a>
+  <h1>Assessment 2 plan</h1>
+  <p class="sub" id="sub"></p>
+
+  <div class="tiles" id="tiles"></div>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="tasks">Tasks (Gantt)</button>
+    <button role="tab" aria-selected="false" data-tab="evo">How the plan changed</button>
+    <button role="tab" aria-selected="false" data-tab="table">Table</button>
+  </div>
+
+  <div class="filters" id="filters">
+    <label>Stage <select id="fMs"><option value="">All</option></select></label>
+    <label>Owner <select id="fOwner"><option value="">Everyone</option></select></label>
+    <label>Status <select id="fStatus"><option value="">Any</option><option>Done</option><option>Partly done</option><option>Not started</option><option value="late">Late only</option></select></label>
+    <label>Priority <select id="fPri"><option value="">Any</option><option value="P1">P1 (Shall)</option><option value="P2">P2 (Should)</option><option value="P3">P3 (May)</option></select></label>
+  </div>
+
+  <section id="tab-tasks">
+    <div class="legend" id="legend"></div>
+    <div class="chart" id="gantt"></div>
+    <p class="note">Hover over a task (or tap it on a phone) to see its details. The tasks it depends on are outlined and joined to it with lines. ⚠ late = past its end date and not done yet.</p>
+  </section>
+
+  <section id="tab-evo" hidden>
+    <div class="legend" id="legend-evo"></div>
+    <div class="chart" id="evo"></div>
+    <div class="why" id="why"></div>
+  </section>
+
+  <section id="tab-table" hidden>
+    <div class="chart" style="padding:4px 8px"><table id="tbl"></table></div>
+  </section>
+
+  <p class="note" id="foot"></p>
+</div>
+<div id="tip"></div>
+</div>
+
+<script src="plan-data/plan-data.js"></script>
+<script>
+(function () {
+  const P = window.PLAN;
+  if (!P) { document.getElementById('sub').textContent = 'Plan data is missing: run  python tools/gantt.py Plan2-schedule.xlsx'; return; }
+
+  const DAY = 864e5;
+  const d = s => { const [y, m, dd] = s.split('-').map(Number); return Date.UTC(y, m - 1, dd); };
+  const fmt = (t, o = { day: 'numeric', month: 'short' }) => new Date(t).toLocaleDateString('en-GB', { ...o, timeZone: 'UTC' });
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const TYPES = ['Code', 'CI and tools', 'Testing', 'Documents'];
+  const TYPEVAR = { 'Code': 'var(--series-1)', 'CI and tools': 'var(--series-2)', 'Testing': 'var(--series-3)', 'Documents': 'var(--series-4)' };
+  const VERVAR = ['var(--series-1)', 'var(--series-2)', 'var(--series-3)', 'var(--series-4)'];
+  const MSORDER = ['M1', 'M2', 'M3', 'Reports'];
+  const MSNAME = Object.fromEntries(P.milestones.map(m => [m.id, m]));
+  const today = d(P.today), submit = d(P.submit);
+  const tasks = P.tasks.map(t => ({ ...t, s: d(t.start), e: d(t.end), days: (d(t.end) - d(t.start)) / DAY + 1 }));
+  tasks.forEach(t => t.late = t.status !== 'Done' && t.e < today);
+  const byId = Object.fromEntries(tasks.map(t => [t.id, t]));
+  const ICON = { 'Done': '✓ done', 'Partly done': '· partly done', 'Not started': '' };
+  const late = t => t.late ? ' · ⚠ late' : '';
+
+  // ---- header and tiles
+  const n = st => tasks.filter(t => t.status === st).length;
+  const daysLeft = Math.round((submit - today) / DAY);
+  document.getElementById('sub').textContent =
+    `Status as of ${fmt(today, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}. Submission: noon, ${fmt(submit, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}.`;
+  document.getElementById('tiles').innerHTML = [
+    [`${n('Done')} of ${tasks.length}`, 'tasks done'],
+    [n('Partly done'), 'partly done'],
+    [n('Not started'), 'not started'],
+    [tasks.filter(t => t.late).length, 'past their end date (⚠)'],
+    [daysLeft, 'days to submission'],
+  ].map(([v, l]) => `<div class="tile"><div class="n">${v}</div><div class="l">${l}</div></div>`).join('');
+  document.getElementById('foot').textContent =
+    `Data generated ${fmt(d(P.generated), { day: 'numeric', month: 'long', year: 'numeric' })} from Plan2-schedule.xlsx by tools/gantt.py.`;
+  document.getElementById('legend').innerHTML =
+    TYPES.map(k => `<span><i class="sw" style="background:${TYPEVAR[k]}"></i>${k}</span>`).join('') +
+    `<span><i class="ln" style="border-color:var(--today);border-top-style:dashed"></i>Today</span>` +
+    `<span><i class="ln" style="border-color:var(--submit)"></i>Submission</span>`;
+
+  // ---- filters
+  const owners = [...new Set(tasks.map(t => t.owner))].sort();
+  document.getElementById('fOwner').innerHTML += owners.map(o => `<option>${esc(o)}</option>`).join('');
+  document.getElementById('fMs').innerHTML += MSORDER.filter(m => MSNAME[m]).map(m => `<option value="${m}">${esc(MSNAME[m].name)}</option>`).join('');
+  const F = { ms: '', owner: '', status: '', pri: '' };
+  [['fMs', 'ms'], ['fOwner', 'owner'], ['fStatus', 'status'], ['fPri', 'pri']].forEach(([id, k]) =>
+    document.getElementById(id).addEventListener('change', e => { F[k] = e.target.value; renderGantt(); renderTable(); }));
+  const pass = t => (!F.ms || t.ms === F.ms) && (!F.owner || t.owner === F.owner) && (!F.pri || t.pri === F.pri) &&
+    (!F.status || (F.status === 'late' ? t.late : t.status === F.status));
+
+  // ---- tooltip
+  const tip = document.getElementById('tip');
+  function showTip(html, ev) {
+    tip.innerHTML = html; tip.style.display = 'block';
+    const r = tip.getBoundingClientRect();
+    let x = ev.clientX + 14, y = ev.clientY + 14;
+    if (x + r.width > innerWidth - 8) x = ev.clientX - r.width - 14;
+    if (y + r.height > innerHeight - 8) y = ev.clientY - r.height - 14;
+    tip.style.left = x + 'px'; tip.style.top = y + 'px';
+  }
+  const hideTip = () => tip.style.display = 'none';
+
+  // ---- shared time axis
+  function axis(g, x, a, b, top, height) {
+    let o = '';
+    for (let t = a; t < b; t += DAY) {
+      const wd = new Date(t).getUTCDay();
+      if (wd === 0 || wd === 6) o += `<rect x="${x(t)}" y="${top}" width="${x(t + DAY) - x(t)}" height="${height}" fill="var(--weekend)"/>`;
+    }
+    for (let t = a; t <= b; t += DAY) {
+      const wd = new Date(t).getUTCDay();
+      if (wd === 1) {
+        o += `<line x1="${x(t)}" x2="${x(t)}" y1="${top}" y2="${top + height}" stroke="var(--grid)"/>`;
+        o += `<text class="tick" x="${x(t) + 3}" y="${top - 8}">${fmt(t)}</text>`;
+      }
+      o += `<line x1="${x(t)}" x2="${x(t)}" y1="${top - 3}" y2="${top}" stroke="var(--line)"/>`;
+    }
+    o += `<line x1="${x(a)}" x2="${x(b)}" y1="${top}" y2="${top}" stroke="var(--line)"/>`;
+    return o;
+  }
+  function markers(x, top, height) {
+    const xt = x(today) + (x(today + DAY) - x(today)) / 2, xs = x(submit) + (x(submit + DAY) - x(submit)) / 2;
+    return `<line x1="${xt}" x2="${xt}" y1="${top}" y2="${top + height}" stroke="var(--today)" stroke-dasharray="4 3"/>` +
+      `<text class="tick" x="${xt + 4}" y="${top + height - 4}">today</text>` +
+      `<line x1="${xs}" x2="${xs}" y1="${top}" y2="${top + height}" stroke="var(--submit)" stroke-width="2"/>` +
+      `<text class="tick" x="${xs - 4}" y="${top + height - 4}" text-anchor="end">submit</text>`;
+  }
+
+  // ---- Gantt
+  const host = document.getElementById('gantt');
+  function renderGantt() {
+    const rows = tasks.filter(pass);
+    if (!rows.length) { host.innerHTML = '<p style="padding:16px">No tasks match these filters.</p>'; return; }
+    const W = Math.max(host.clientWidth, 860), LAB = 300, RIGHT = 150, ROW = 24, HEAD = 26, TOP = 34;
+    const a = Math.min(...rows.map(t => t.s), today) - DAY, b = Math.max(...rows.map(t => t.e), today, submit) + 2 * DAY;
+    const x = t => LAB + (t - a) / (b - a) * (W - LAB - RIGHT);
+    const groups = MSORDER.map(m => [m, rows.filter(t => t.ms === m)]).filter(([, r]) => r.length);
+    const H = TOP + groups.reduce((s, [, r]) => s + HEAD + r.length * ROW + 8, 0) + 10;
+    let o = axis(null, x, a, b, TOP, H - TOP);
+    let y = TOP; const pos = {};
+    for (const [m, r] of groups) {
+      const w = MSNAME[m];
+      o += `<rect x="0" y="${y}" width="${W}" height="${HEAD}" fill="var(--surface-2)"/>`;
+      o += `<text class="mshead" x="10" y="${y + 17}">${esc(w.name)}  <tspan class="meta">${fmt(d(w.start))} – ${fmt(d(w.end))} · ${r.filter(t => t.status === 'Done').length}/${r.length} done</tspan></text>`;
+      y += HEAD;
+      for (const t of r) {
+        const cy = y + ROW / 2, x0 = x(t.s), x1 = x(t.e + DAY);
+        pos[t.id] = { x0, x1, cy };
+        const title = t.title.length > 34 ? t.title.slice(0, 33) + '…' : t.title;
+        o += `<text class="rowlab" data-id="${esc(t.id)}" x="10" y="${cy + 4}"><tspan font-weight="600">${esc(t.id)}</tspan> ${esc(title)} <tspan class="meta">${t.pri}</tspan></text>`;
+        o += `<rect class="bar" data-id="${esc(t.id)}" x="${x0 + 1}" y="${cy - 7}" width="${Math.max(x1 - x0 - 2, 4)}" height="14" rx="4" fill="${TYPEVAR[t.type] || 'var(--text-secondary)'}"/>`;
+        o += `<text class="meta" data-id="${esc(t.id)}" x="${x1 + 6}" y="${cy + 4}">${esc(t.owner)} ${ICON[t.status]}${late(t)}</text>`;
+        o += `<rect class="hit" data-id="${esc(t.id)}" x="0" y="${y}" width="${W}" height="${ROW}"/>`;
+        y += ROW;
+      }
+      y += 8;
+    }
+    o += markers(x, TOP, H - TOP);
+    host.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Gantt chart of ${rows.length} tasks"><g id="deps"></g>${o}</svg>`;
+    // put dependency lines above the bars
+    const svg = host.querySelector('svg'), depG = svg.querySelector('#deps'); svg.appendChild(depG);
+
+    function focus(id, ev) {
+      const t = byId[id], deps = t.deps.filter(k => byId[k]);
+      svg.classList.add('dim');
+      svg.querySelectorAll('[data-id]').forEach(el => el.classList.toggle('hot', el.dataset.id === id || deps.includes(el.dataset.id)));
+      depG.innerHTML = deps.filter(k => pos[k]).map(k => {
+        const p = pos[k], q = pos[id], mx = Math.max(p.x1 + 6, q.x0 - 8);
+        return `<path class="dep" d="M${p.x1},${p.cy} H${mx} V${q.cy} H${q.x0}"/><circle cx="${q.x0}" cy="${q.cy}" r="2.5" fill="var(--text-primary)"/>`;
+      }).join('');
+      const depTxt = deps.length ? deps.map(k => `${esc(k)} ${byId[k].status === 'Done' ? '✓' : '(' + byId[k].status.toLowerCase() + ')'}`).join(', ') : 'none';
+      const hidden = deps.filter(k => !pos[k]).length;
+      showTip(`<b>${esc(t.id)} ${esc(t.title)}</b><br>
+        <span class="k">Owner</span> ${esc(t.owner)} · <span class="k">Priority</span> ${t.pri} · <span class="k">Type</span> ${esc(t.type)}<br>
+        <span class="k">Dates</span> ${fmt(t.s, { weekday: 'short', day: 'numeric', month: 'short' })} – ${fmt(t.e, { weekday: 'short', day: 'numeric', month: 'short' })} (${t.days} day${t.days > 1 ? 's' : ''})<br>
+        <span class="k">Status</span> ${esc(t.status)}${t.late ? ' <span class="late">⚠ past end date</span>' : ''}<br>
+        <span class="k">Depends on</span> ${depTxt}${hidden ? ` <span class="k">(${hidden} hidden by filters)</span>` : ''}`, ev);
+    }
+    function clear() { svg.classList.remove('dim'); svg.querySelectorAll('.hot').forEach(el => el.classList.remove('hot')); depG.innerHTML = ''; hideTip(); }
+    svg.querySelectorAll('.hit').forEach(h => {
+      h.addEventListener('mousemove', ev => focus(h.dataset.id, ev));
+      h.addEventListener('mouseleave', clear);
+      h.addEventListener('click', ev => focus(h.dataset.id, ev));
+    });
+  }
+
+  // ---- plan evolution
+  const evoHost = document.getElementById('evo');
+  document.getElementById('legend-evo').innerHTML =
+    P.versions.map((v, i) => `<span><i class="sw" style="background:${VERVAR[i % 4]}"></i>${esc(v.v)}: plan of ${esc(v.date)}</span>`).join('') +
+    `<span><i class="ln" style="border-color:var(--today);border-top-style:dashed"></i>Today</span>`;
+  document.getElementById('why').innerHTML = P.versions.map(v => `<div><b>${esc(v.v)} (${esc(v.date)}).</b> ${esc(v.why)}</div>`).join('');
+  function renderEvo() {
+    const W = Math.max(evoHost.clientWidth, 760), LAB = 230, RIGHT = 110, BAR = 18, TOP = 34, GAP = 16;
+    const V = P.versions;
+    const all = V.flatMap(v => Object.values(v.windows).flat().map(d));
+    const a = Math.min(...all) - 2 * DAY, b = Math.max(...all, submit) + 2 * DAY;
+    const x = t => LAB + (t - a) / (b - a) * (W - LAB - RIGHT);
+    const H = TOP + MSORDER.length * (V.length * BAR + GAP) + 16;
+    let o = axis(null, x, a, b, TOP, H - TOP), y = TOP + 8;
+    for (const m of MSORDER) {
+      o += `<text class="rowlab" font-weight="600" x="10" y="${y + V.length * BAR / 2 + 4}">${esc(MSNAME[m] ? MSNAME[m].name : m)}</text>`;
+      V.forEach((v, i) => {
+        const [s, e] = v.windows[m].map(d), x0 = x(s), x1 = x(e + DAY);
+        o += `<rect class="bar" x="${x0 + 1}" y="${y + 3}" width="${x1 - x0 - 2}" height="${BAR - 6}" rx="4" fill="${VERVAR[i % 4]}"><title>${esc(v.v)}: ${fmt(s)} – ${fmt(e)}</title></rect>`;
+        if (m !== 'Reports') o += `<text class="meta" x="${x1 + 6}" y="${y + BAR / 2 + 4}">${esc(v.v)} · ${fmt(s)} – ${fmt(e)}</text>`;
+        y += BAR;
+      });
+      y += GAP;
+    }
+    o += markers(x, TOP, H - TOP);
+    evoHost.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="How the milestone dates changed between plan versions">${o}</svg>`;
+  }
+
+  // ---- table
+  const cols = [['id', 'ID'], ['title', 'Task'], ['ms', 'Stage'], ['type', 'Type'], ['pri', 'Priority'], ['owner', 'Owner'],
+    ['deps', 'Depends on'], ['s', 'Start'], ['e', 'End'], ['days', 'Days'], ['status', 'Status']];
+  let sortK = null, sortDir = 1;
+  function renderTable() {
+    let rows = tasks.filter(pass);
+    if (sortK) rows = [...rows].sort((p, q) => (p[sortK] > q[sortK] ? 1 : p[sortK] < q[sortK] ? -1 : 0) * sortDir);
+    document.getElementById('tbl').innerHTML =
+      '<thead><tr>' + cols.map(([k, l]) => `<th data-k="${k}">${l}${sortK === k ? (sortDir > 0 ? ' ▲' : ' ▼') : ''}</th>`).join('') + '</tr></thead><tbody>' +
+      rows.map(t => `<tr><td><b>${esc(t.id)}</b></td><td>${esc(t.title)}</td><td>${esc(t.ms)}</td><td>${esc(t.type)}</td><td>${t.pri}</td><td>${esc(t.owner)}</td>
+        <td>${esc(t.deps.join(', '))}</td><td class="num">${fmt(t.s)}</td><td class="num">${fmt(t.e)}</td><td class="num">${t.days}</td>
+        <td>${esc(t.status)}${t.late ? ' <span class="late">⚠</span>' : ''}</td></tr>`).join('') + '</tbody>';
+    document.querySelectorAll('#tbl th').forEach(th => th.onclick = () => {
+      sortDir = sortK === th.dataset.k ? -sortDir : 1; sortK = th.dataset.k; renderTable();
+    });
+  }
+
+  // ---- tabs
+  document.querySelectorAll('.tabs button').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b === btn));
+    ['tasks', 'evo', 'table'].forEach(k => document.getElementById('tab-' + k).hidden = k !== btn.dataset.tab);
+    document.getElementById('filters').hidden = btn.dataset.tab === 'evo';
+    if (btn.dataset.tab === 'evo') renderEvo(); else if (btn.dataset.tab === 'tasks') renderGantt();
+  }));
+
+  renderGantt(); renderTable();
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { renderGantt(); if (!document.getElementById('tab-evo').hidden) renderEvo(); }, 150); });
+})();
+</script>
+</body>
+</html>

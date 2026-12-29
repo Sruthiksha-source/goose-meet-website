@@ -1,4 +1,4 @@
-# Goose Patrol website
+# Goose Meet website
 
 ENG1 Assessment 2, Cohort 2 Team 3. Live site: https://sruthiksha-source.github.io/goose-meet-website/
 
